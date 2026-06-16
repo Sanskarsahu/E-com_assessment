@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-bg-app: var(--bg-app);
+  --color-text-main: var(--text-main);
+  --color-text-muted: var(--text-muted);
+  --color-border-main: var(--border-main);
+  --color-bg-card: var(--bg-card);
+  --color-primary-brand: var(--primary-brand);
+  --color-primary-brand-hover: var(--primary-brand-hover);
+  --color-accent-glow: var(--accent-glow);
+}
+
+:root {
+  --bg-app: #f8fafc; /* slate-50 */
+  --text-main: #0f172a; /* slate-900 */
+  --text-muted: #475569; /* slate-600 */
+  --border-main: #e2e8f0; /* slate-200 */
+  --bg-card: #ffffff;
+  --primary-brand: #2563eb; /* blue-600 */
+  --primary-brand-hover: #1d4ed8; /* blue-700 */
+  --accent-glow: rgba(37, 99, 235, 0.08);
+  
+  --scrollbar-thumb: #cbd5e1; /* slate-300 */
+  --scrollbar-track: #f1f5f9; /* slate-100 */
+
+  color-scheme: light;
+  accent-color: var(--primary-brand);
+}
+
+html.dark {
+  --bg-app: #090d16; /* deep premium dark slate */
+  --text-main: #f8fafc; /* slate-50 */
+  --text-muted: #94a3b8; /* slate-400 */
+  --border-main: #1e293b; /* slate-800 */
+  --bg-card: #111827; /* slate-900 */
+  --primary-brand: #3b82f6; /* blue-500 */
+  --primary-brand-hover: #60a5fa; /* blue-400 */
+  --accent-glow: rgba(59, 130, 246, 0.15);
+  
+  --scrollbar-thumb: #334155; /* slate-700 */
+  --scrollbar-track: #0f172a; /* slate-900 */
+
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+}
+
+/* Custom Scrollbar Styles for standard compatibility */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* Legacy webkit scrollbars wrapped in supports query to prevent conflicts */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+}
+
+/* Premium micro-animations & layout tweaks */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+html.dark .glass {
+  background: rgba(17, 24, 39, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Chrome DevTools target fixes */
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--primary-brand);
+  outline-offset: 1px;
+}
+
+/* Form user-invalid selector overrides */
+input:user-invalid, select:user-invalid {
+  border-color: #ef4444 !important; /* red-500 */
+  background-color: rgba(239, 68, 68, 0.05) !important;
+}
+
+.custom-checkbox {
+  accent-color: var(--primary-brand);
+}
